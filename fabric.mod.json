@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "baritone_chest_organizer",
+  "version": "${version}",
+  "name": "Baritone Chest Organizer",
+  "description": "Organiza baús automaticamente usando a navegação do Baritone.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.sorter.SorterMod"] },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "~${mcversion}",
+    "java": ">=25"
+  }
+}

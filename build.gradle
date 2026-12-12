@@ -1,0 +1,41 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Acha o jar do Baritone onde estiver (raiz ou pasta libs), sem depender de nome/caminho.
+    compileOnly fileTree(dir: '.', include: '*.jar')
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+sourceSets {
+    main {
+        java { srcDirs = ['.']; include '*.java' }
+        resources { srcDirs = ['.']; include 'fabric.mod.json' }
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mcversion", project.minecraft_version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "mcversion": project.minecraft_version
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+
+if (project.findProperty('gui') == 'false') {
+    sourceSets.main.java.exclude('SorterScreen.java')
+}
